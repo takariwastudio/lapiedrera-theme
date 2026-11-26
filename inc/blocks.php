@@ -163,6 +163,14 @@ function lapiedrera_register_blocks_acf_fields(): void {
 					'default_value' => 'Rápido, con stock y atención personalizada',
 				),
 				array(
+					'key'           => 'field_hero_text_url',
+					'label'         => __( 'Enlace del texto del Hero', 'lapiedrera' ),
+					'name'          => 'text_url',
+					'type'          => 'text',
+					'default_value' => '#contacto',
+					'instructions'  => __( 'Por defecto enlaza a #contacto. Déjalo vacío si no deseas que el texto sea clicable.', 'lapiedrera' ),
+				),
+				array(
 					'key'           => 'field_hero_bg_image',
 					'label'         => __( 'Imagen de fondo', 'lapiedrera' ),
 					'name'          => 'bg_image',

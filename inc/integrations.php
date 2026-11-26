@@ -146,3 +146,77 @@ function lapiedrera_flamingo_editor_caps( array $caps ): array {
 	return $caps;
 }
 add_filter( 'flamingo_map_meta_cap', 'lapiedrera_flamingo_editor_caps' );
+
+/**
+ * Migra automáticamente en instalaciones existentes el formulario base de Contact Form 7
+ * para separar "Teléfono *" y "Correo electrónico *" (conservando el destinatario actual).
+ */
+function lapiedrera_maybe_upgrade_cf7_split_fields(): void {
+	if ( '1' === get_option( 'lapiedrera_cf7_split_v2' ) ) {
+		return;
+	}
+
+	if ( ! post_type_exists( 'wpcf7_contact_form' ) ) {
+		return;
+	}
+
+	$forms = get_posts(
+		array(
+			'post_type'      => 'wpcf7_contact_form',
+			'posts_per_page' => 10,
+			'post_status'    => 'publish',
+		)
+	);
+
+	if ( empty( $forms ) ) {
+		return;
+	}
+
+	$updated_any = false;
+
+	foreach ( $forms as $form ) {
+		$current_form = (string) get_post_meta( $form->ID, '_form', true );
+		$is_default   = '1' === (string) get_post_meta( $form->ID, '_lapiedrera_default_cf7', true );
+
+		if ( ! $is_default && ! str_contains( $current_form, '[text* contacto' ) ) {
+			continue;
+		}
+
+		$new_form = implode(
+			"\n",
+			array(
+				'[text* nombre placeholder "Nombre y apellido *"]',
+				'[tel* telefono placeholder "Teléfono *"]',
+				'[email* correo placeholder "Correo electrónico *"]',
+				'[select cliente first_as_label "¿Qué tipo de cliente eres?" "Particular" "Empresa" "Profesional"]',
+				'[select material first_as_label "Material que buscas" "Mármol" "Piedras naturales" "Cuarzo" "Porcelanato"]',
+				'[textarea proyecto placeholder "Cuéntanos las medidas, cantidad o aplicación de tu proyecto"]',
+				'[submit "Solicitar cotización ↗"]',
+			)
+		);
+
+		update_post_meta( $form->ID, '_form', $new_form );
+
+		$mail = get_post_meta( $form->ID, '_mail', true );
+		if ( ! is_array( $mail ) ) {
+			$mail = array();
+		}
+
+		$mail['body']               = "Nombre: [nombre]\nTeléfono: [telefono]\nCorreo electrónico: [correo]\nTipo de cliente: [cliente]\nMaterial buscado: [material]\n\nDetalle del proyecto:\n[proyecto]";
+		$mail['additional_headers'] = 'Reply-To: [correo]';
+		update_post_meta( $form->ID, '_mail', $mail );
+
+		update_post_meta(
+			$form->ID,
+			'_additional_settings',
+			"flamingo_email: \"[correo]\"\nflamingo_name: \"[nombre]\"\nflamingo_subject: \"Cotización: [material] — [cliente]\""
+		);
+
+		$updated_any = true;
+	}
+
+	if ( $updated_any ) {
+		update_option( 'lapiedrera_cf7_split_v2', '1' );
+	}
+}
+add_action( 'init', 'lapiedrera_maybe_upgrade_cf7_split_fields', 20 );

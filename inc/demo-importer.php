@@ -287,7 +287,8 @@ function lapiedrera_handle_demo_import(): void {
 				"\n",
 				array(
 					'[text* nombre placeholder "Nombre y apellido *"]',
-					'[text* contacto placeholder "Teléfono o correo *"]',
+					'[tel* telefono placeholder "Teléfono *"]',
+					'[email* correo placeholder "Correo electrónico *"]',
 					'[select cliente first_as_label "¿Qué tipo de cliente eres?" "Particular" "Empresa" "Profesional"]',
 					'[select material first_as_label "Material que buscas" "Mármol" "Piedras naturales" "Cuarzo" "Porcelanato"]',
 					'[textarea proyecto placeholder "Cuéntanos las medidas, cantidad o aplicación de tu proyecto"]',
@@ -313,8 +314,8 @@ function lapiedrera_handle_demo_import(): void {
 						'subject'            => 'Nueva cotización web: [nombre] ([material])',
 						'sender'             => get_bloginfo( 'name' ) . ' <contacto@lapiedrera.cl>',
 						'recipient'          => 'contacto@lapiedrera.cl',
-						'body'               => "Nombre: [nombre]\nContacto: [contacto]\nTipo de cliente: [cliente]\nMaterial buscado: [material]\n\nDetalle del proyecto:\n[proyecto]",
-						'additional_headers' => '',
+						'body'               => "Nombre: [nombre]\nTeléfono: [telefono]\nCorreo electrónico: [correo]\nTipo de cliente: [cliente]\nMaterial buscado: [material]\n\nDetalle del proyecto:\n[proyecto]",
+						'additional_headers' => 'Reply-To: [correo]',
 						'attachments'        => '',
 						'use_html'           => false,
 						'exclude_blank'      => false,
@@ -323,7 +324,7 @@ function lapiedrera_handle_demo_import(): void {
 				update_post_meta(
 					$cf7_id,
 					'_additional_settings',
-					"flamingo_name: \"[nombre]\"\nflamingo_subject: \"Cotización: [material] — [cliente]\""
+					"flamingo_email: \"[correo]\"\nflamingo_name: \"[nombre]\"\nflamingo_subject: \"Cotización: [material] — [cliente]\""
 				);
 				update_post_meta( $cf7_id, '_lapiedrera_default_cf7', '1' );
 			}
@@ -422,6 +423,8 @@ function lapiedrera_handle_demo_import(): void {
 					'_title'    => 'field_hero_title',
 					'subtitle'  => 'Rápido, con stock y atención personalizada',
 					'_subtitle' => 'field_hero_subtitle',
+					'text_url'  => '#contacto',
+					'_text_url' => 'field_hero_text_url',
 					'bg_image'  => $hero_img_id ? $hero_img_id : '',
 					'_bg_image' => 'field_hero_bg_image',
 				),

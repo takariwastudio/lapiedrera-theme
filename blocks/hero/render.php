@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $eyebrow  = (string) lapiedrera_get_field( 'eyebrow', false, 'La piedra que necesitas, sin complicaciones' );
 $title    = (string) lapiedrera_get_field( 'title', false, "COTIZA TU\nMATERIAL AQUÍ" );
 $subtitle = (string) lapiedrera_get_field( 'subtitle', false, 'Rápido, con stock y atención personalizada' );
+$text_url = (string) lapiedrera_get_field( 'text_url', false, '#contacto' );
 $bg_image = lapiedrera_get_field( 'bg_image', false, null );
 $cta_link = lapiedrera_get_field( 'cta_link', false, null );
 
@@ -27,16 +28,32 @@ if ( is_array( $bg_image ) && ! empty( $bg_image['url'] ) ) {
 	<?php endif; ?>
 
 	<div class="lp-wrap">
-		<?php if ( $eyebrow ) : ?>
-			<div class="lp-eyebrow"><?php echo esc_html( $eyebrow ); ?></div>
-		<?php endif; ?>
+		<?php if ( '' !== trim( $text_url ) ) : ?>
+			<a class="lp-hero__content-link" href="<?php echo esc_url( $text_url ); ?>">
+				<?php if ( $eyebrow ) : ?>
+					<div class="lp-eyebrow"><?php echo esc_html( $eyebrow ); ?></div>
+				<?php endif; ?>
 
-		<?php if ( $title ) : ?>
-			<h1><?php echo lapiedrera_nl2br_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
-		<?php endif; ?>
+				<?php if ( $title ) : ?>
+					<h1><?php echo lapiedrera_nl2br_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
+				<?php endif; ?>
 
-		<?php if ( $subtitle ) : ?>
-			<p><?php echo esc_html( $subtitle ); ?></p>
+				<?php if ( $subtitle ) : ?>
+					<p><?php echo esc_html( $subtitle ); ?></p>
+				<?php endif; ?>
+			</a>
+		<?php else : ?>
+			<?php if ( $eyebrow ) : ?>
+				<div class="lp-eyebrow"><?php echo esc_html( $eyebrow ); ?></div>
+			<?php endif; ?>
+
+			<?php if ( $title ) : ?>
+				<h1><?php echo lapiedrera_nl2br_title( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
+			<?php endif; ?>
+
+			<?php if ( $subtitle ) : ?>
+				<p><?php echo esc_html( $subtitle ); ?></p>
+			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( is_array( $cta_link ) && ! empty( $cta_link['url'] ) && ! empty( $cta_link['title'] ) ) : ?>

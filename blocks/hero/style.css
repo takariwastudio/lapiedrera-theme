@@ -31,6 +31,17 @@
   z-index: 1;
 }
 
+.lp-hero__content-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.lp-hero__content-link:hover {
+  opacity: 0.86;
+}
+
 .lp-hero .lp-eyebrow {
   color: #e7d5c6;
   font-size: 9px;
