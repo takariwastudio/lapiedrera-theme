@@ -1,0 +1,13 @@
+/* ==========================================================================
+   La Piedrera — Ajustes visuales exclusivos del Editor de Bloques (Gutenberg)
+   ========================================================================== */
+
+.editor-styles-wrapper .lp-block-placeholder {
+  padding: 1.5rem;
+  border: 1px dashed #9ca3af;
+  border-radius: 0.5rem;
+  background-color: #f9fafb;
+  color: #4b5563;
+  text-align: center;
+  margin: 0;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "acf/example-block",
+  "title": "Bloque Plantilla",
+  "description": "Plantilla base para clonar al crear nuevos bloques reutilizables en /blocks/.",
+  "style": "lapiedrera-block-example-block",
+  "category": "lapiedrera-blocks",
+  "icon": "layout",
+  "keywords": ["lapiedrera", "bloque"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": ["top", "bottom"]
+    }
+  }
+}

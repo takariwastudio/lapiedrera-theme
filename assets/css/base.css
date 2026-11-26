@@ -1,0 +1,411 @@
+/* ==========================================================================
+   La Piedrera — Estilos Base, Layout para Bloques y Formularios CF7
+   ========================================================================== */
+
+:root {
+  --lp-container-width: 1200px;
+  --lp-wide-width: 1440px;
+  --lp-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --lp-radius: 0.5rem;
+  --lp-transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--wp--preset--color--white, #ffffff);
+  color: var(--wp--preset--color--primary, #1f2937);
+  font-family: var(--wp--preset--font-family--sans, system-ui, sans-serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lp-site-main {
+  flex: 1 0 auto;
+}
+
+/* Accesibilidad */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+  background-color: #ffffff;
+  color: #111827;
+  clip: auto !important;
+  clip-path: none;
+  display: block;
+  font-weight: 600;
+  height: auto;
+  left: 1rem;
+  padding: 0.75rem 1.25rem;
+  top: 1rem;
+  width: auto;
+  z-index: 100000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Contenedores y Lienzo de Bloques Gutenberg */
+.lp-container {
+  width: 100%;
+  max-width: calc(var(--lp-container-width) + (var(--lp-gutter) * 2));
+  margin-inline: auto;
+  padding-inline: var(--lp-gutter);
+}
+
+.lp-section {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.lp-blocks-canvas > *:not(.alignfull):not(.alignwide):not(.lp-block) {
+  max-width: var(--lp-container-width);
+  margin-inline: auto;
+  padding-inline: var(--lp-gutter);
+}
+
+.lp-blocks-canvas > .alignwide {
+  max-width: var(--lp-wide-width);
+  margin-inline: auto;
+  padding-inline: var(--lp-gutter);
+}
+
+.lp-blocks-canvas > .alignfull,
+.lp-blocks-canvas > .lp-block {
+  max-width: none;
+  width: 100%;
+}
+
+/* Botones reutilizables */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--lp-radius);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--lp-transition), color var(--lp-transition), border-color var(--lp-transition);
+}
+
+.lp-btn--primary {
+  background-color: var(--wp--preset--color--primary, #1f2937);
+  color: var(--wp--preset--color--white, #ffffff);
+}
+
+.lp-btn--primary:hover {
+  background-color: var(--wp--preset--color--accent, #b45309);
+  color: var(--wp--preset--color--white, #ffffff);
+}
+
+/* Cabecera (Header) */
+.lp-header {
+  background-color: var(--wp--preset--color--white, #ffffff);
+  border-bottom: 1px solid var(--wp--preset--color--border, #e5e7eb);
+  z-index: 100;
+}
+
+.lp-header.is-sticky {
+  position: sticky;
+  top: 0;
+}
+
+body.admin-bar .lp-header.is-sticky {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .lp-header.is-sticky {
+    top: 46px;
+  }
+}
+
+.lp-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.75rem;
+}
+
+.lp-header__site-title,
+.lp-footer__site-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--wp--preset--color--black, #111827);
+}
+
+.lp-header__brand .custom-logo {
+  max-height: 3rem;
+  width: auto;
+}
+
+.lp-header__nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.lp-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lp-menu--primary {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lp-menu--primary a {
+  text-decoration: none;
+  color: var(--wp--preset--color--primary, #1f2937);
+  font-weight: 500;
+}
+
+.lp-menu--primary a:hover,
+.lp-menu--primary .current-menu-item > a {
+  color: var(--wp--preset--color--accent, #b45309);
+}
+
+.lp-header__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--wp--preset--color--border, #e5e7eb);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.lp-header__toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--wp--preset--color--black, #111827);
+  transition: transform var(--lp-transition), opacity var(--lp-transition);
+}
+
+@media (max-width: 960px) {
+  .lp-header__toggle {
+    display: inline-flex;
+  }
+
+  .lp-header__nav-wrap {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--wp--preset--color--white, #ffffff);
+    padding: 1.25rem var(--lp-gutter);
+    border-bottom: 1px solid var(--wp--preset--color--border, #e5e7eb);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .lp-header__nav-wrap.is-open {
+    display: flex;
+  }
+
+  .lp-menu--primary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+}
+
+/* Pie de página (Footer) */
+.lp-footer {
+  background-color: var(--wp--preset--color--black, #111827);
+  color: #d1d5db;
+  padding-top: 3.5rem;
+  margin-top: auto;
+}
+
+.lp-footer a {
+  color: #f3f4f6;
+  text-decoration: none;
+}
+
+.lp-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.lp-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.lp-footer__site-title {
+  color: #ffffff;
+}
+
+.lp-footer__heading {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.lp-footer__contact,
+.lp-menu--footer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lp-social-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.lp-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.lp-footer__copyright {
+  margin: 0;
+}
+
+.lp-menu--legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Listados y 404 */
+.lp-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.lp-post-card {
+  border: 1px solid var(--wp--preset--color--border, #e5e7eb);
+  border-radius: var(--lp-radius);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.lp-post-card__body {
+  padding: 1.5rem;
+}
+
+.lp-post-card__title {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.lp-404__inner {
+  text-align: center;
+  max-width: 560px;
+}
+
+.lp-404__code {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--wp--preset--color--accent, #b45309);
+}
+
+/* Contact Form 7 — Base limpia para bloques */
+.wpcf7 form {
+  display: grid;
+  gap: 1rem;
+}
+
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 input[type="tel"],
+.wpcf7 input[type="url"],
+.wpcf7 input[type="number"],
+.wpcf7 select,
+.wpcf7 textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--wp--preset--color--border, #e5e7eb);
+  border-radius: var(--lp-radius);
+  font: inherit;
+  color: var(--wp--preset--color--primary, #1f2937);
+  background-color: #ffffff;
+}
+
+.wpcf7 input:focus,
+.wpcf7 select:focus,
+.wpcf7 textarea:focus {
+  outline: 2px solid var(--wp--preset--color--accent, #b45309);
+  outline-offset: 1px;
+}
+
+.wpcf7 input[type="submit"] {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.8rem 1.75rem;
+  border: none;
+  border-radius: var(--lp-radius);
+  background-color: var(--wp--preset--color--primary, #1f2937);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--lp-transition);
+}
+
+.wpcf7 input[type="submit"]:hover {
+  background-color: var(--wp--preset--color--accent, #b45309);
+}

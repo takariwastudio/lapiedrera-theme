@@ -1,0 +1,96 @@
+name: Auto Version & Release Theme
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Incrementar versión y publicar Release
+    runs-on: ubuntu-latest
+    # Evitar bucle infinito cuando el propio workflow hace commit de la versión
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && !startsWith(github.event.head_commit.message, 'chore(release):')"
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Calcular y actualizar versión en style.css
+        id: bump
+        run: |
+          CURRENT_VERSION=$(grep -E '^[[:space:]]*\*?[[:space:]]*Version:' style.css | head -n1 | sed -E 's/.*Version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          if [ -z "$CURRENT_VERSION" ]; then
+            echo "No se pudo detectar Version en style.css"
+            exit 1
+          fi
+
+          PREV_VERSION=""
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            PREV_VERSION=$(git show HEAD~1:style.css 2>/dev/null | grep -E '^[[:space:]]*\*?[[:space:]]*Version:' | head -n1 | sed -E 's/.*Version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/' || true)
+          fi
+
+          # Si el usuario ya cambió manualmente la versión en este push y el tag no existe, respetarla.
+          # En cualquier otro caso, incrementar automáticamente el patch (X.Y.Z -> X.Y.Z+1).
+          if [ -n "$PREV_VERSION" ] && [ "$CURRENT_VERSION" != "$PREV_VERSION" ] && ! git rev-parse "v$CURRENT_VERSION" >/dev/null 2>&1; then
+            NEW_VERSION="$CURRENT_VERSION"
+            NEEDS_COMMIT="false"
+          else
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
+            PATCH=$((PATCH + 1))
+            NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+            # Asegurar que el tag no exista previamente
+            while git rev-parse "v$NEW_VERSION" >/dev/null 2>&1; do
+              PATCH=$((PATCH + 1))
+              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+            done
+            sed -i -E "s/^([[:space:]]*\*?[[:space:]]*Version:[[:space:]]*)[0-9]+\.[0-9]+\.[0-9]+/\1${NEW_VERSION}/" style.css
+            NEEDS_COMMIT="true"
+          fi
+
+          echo "version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "needs_commit=${NEEDS_COMMIT}" >> "$GITHUB_OUTPUT"
+          echo "Nueva versión del theme: v${NEW_VERSION}"
+
+      - name: Commit y push de la nueva versión
+        if: steps.bump.outputs.needs_commit == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add style.css
+          git commit -m "chore(release): v${{ steps.bump.outputs.version }} [skip ci]"
+          git push origin main
+
+      - name: Empaquetar lapiedrera-theme.zip limpio
+        run: |
+          THEME_SLUG="lapiedrera-theme"
+          BUILD_DIR="/tmp/${THEME_SLUG}"
+          rm -rf "$BUILD_DIR" "/tmp/${THEME_SLUG}.zip"
+          mkdir -p "$BUILD_DIR"
+
+          rsync -av --progress ./ "$BUILD_DIR/" \
+            --exclude ".git" \
+            --exclude ".github" \
+            --exclude ".gitignore" \
+            --exclude ".gitattributes" \
+            --exclude "node_modules" \
+            --exclude ".DS_Store"
+
+          cd /tmp
+          zip -rq "${THEME_SLUG}.zip" "${THEME_SLUG}"
+
+      - name: Crear GitHub Release con paquete instalable
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="v${{ steps.bump.outputs.version }}"
+          gh release create "$VERSION" "/tmp/lapiedrera-theme.zip" \
+            --title "La Piedrera Theme ${VERSION}" \
+            --generate-notes \
+            --latest
