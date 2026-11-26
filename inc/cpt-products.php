@@ -148,11 +148,22 @@ function lapiedrera_register_product_acf_fields(): void {
 					'wrapper'       => array( 'width' => '50' ),
 				),
 				array(
+					'key'           => 'field_lp_prod_pdf',
+					'label'         => __( 'Ficha Técnica en PDF (Opcional)', 'lapiedrera' ),
+					'name'          => 'lp_prod_pdf',
+					'type'          => 'file',
+					'return_format' => 'array',
+					'library'       => 'all',
+					'mime_types'    => 'pdf',
+					'instructions'  => __( 'Opcional. Sube un archivo PDF para habilitar su descarga en el catálogo y en el modal.', 'lapiedrera' ),
+					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
 					'key'           => 'field_lp_prod_fallback_img',
 					'label'         => __( 'URL Imagen de respaldo (opcional si no tiene Imagen Destacada)', 'lapiedrera' ),
 					'name'          => 'lp_prod_fallback_img',
 					'type'          => 'text',
-					'wrapper'       => array( 'width' => '50' ),
+					'wrapper'       => array( 'width' => '100' ),
 				),
 				array(
 					'key'           => 'field_lp_prod_summary',
@@ -227,6 +238,7 @@ function lapiedrera_product_admin_columns( array $columns ): array {
 			$new['lp_sku']   = __( 'Código / Marca', 'lapiedrera' );
 			$new['lp_price'] = __( 'Precio', 'lapiedrera' );
 			$new['lp_stock'] = __( 'Estado', 'lapiedrera' );
+			$new['lp_pdf']   = __( 'Ficha PDF', 'lapiedrera' );
 		}
 	}
 	return $new;
@@ -258,6 +270,14 @@ function lapiedrera_render_product_admin_column( string $column, int $post_id ):
 	} elseif ( 'lp_stock' === $column ) {
 		$label = (string) get_post_meta( $post_id, 'lp_prod_stock_label', true );
 		echo esc_html( $label ? $label : 'Disponible' );
+	} elseif ( 'lp_pdf' === $column ) {
+		$pdf_id = (int) get_post_meta( $post_id, 'lp_prod_pdf', true );
+		$pdf_url = $pdf_id ? wp_get_attachment_url( $pdf_id ) : '';
+		if ( $pdf_url ) {
+			echo '<a href="' . esc_url( $pdf_url ) . '" target="_blank" rel="noopener">📄 PDF</a>';
+		} else {
+			echo '—';
+		}
 	}
 }
 add_action( 'manage_lp_product_posts_custom_column', 'lapiedrera_render_product_admin_column', 10, 2 );

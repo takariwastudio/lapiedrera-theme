@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const titleEl = modal.querySelector('[data-lp-modal-title]');
       const bodyEl = modal.querySelector('[data-lp-modal-body]');
       const quoteBtn = modal.querySelector('[data-lp-modal-quote]');
+      const pdfBtn = modal.querySelector('[data-lp-modal-pdf]');
 
       const title = btn.getAttribute('data-title') || '';
       const sku = btn.getAttribute('data-sku') || '';
@@ -67,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const format = btn.getAttribute('data-format') || '';
       const summary = btn.getAttribute('data-summary') || '';
       const categoryName = btn.getAttribute('data-cat-name') || '';
+      const pdfUrl = btn.getAttribute('data-pdf') || '';
 
       if (titleEl) {
         titleEl.textContent = title;
@@ -97,6 +99,16 @@ document.addEventListener('DOMContentLoaded', () => {
             projectTextarea.value = `Me interesa cotizar: ${title}${sku ? ' (' + sku + ')' : ''}.\n` + projectTextarea.value;
           }
         };
+      }
+
+      if (pdfBtn) {
+        if (pdfUrl) {
+          pdfBtn.href = pdfUrl;
+          pdfBtn.hidden = false;
+        } else {
+          pdfBtn.removeAttribute('href');
+          pdfBtn.hidden = true;
+        }
       }
 
       modal.showModal();

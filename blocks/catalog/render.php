@@ -105,6 +105,23 @@ foreach ( $products as $prod ) {
 	$format       = (string) get_post_meta( $prod->ID, 'lp_prod_format', true );
 	$summary      = (string) get_post_meta( $prod->ID, 'lp_prod_summary', true );
 
+	$pdf_field = lapiedrera_get_field( 'lp_prod_pdf', $prod->ID, null );
+	$pdf_url   = '';
+	if ( is_array( $pdf_field ) && ! empty( $pdf_field['url'] ) ) {
+		$pdf_url = (string) $pdf_field['url'];
+	} elseif ( is_numeric( $pdf_field ) && (int) $pdf_field > 0 ) {
+		$resolved = wp_get_attachment_url( (int) $pdf_field );
+		$pdf_url  = $resolved ? (string) $resolved : '';
+	} elseif ( is_string( $pdf_field ) && '' !== $pdf_field ) {
+		$pdf_url = $pdf_field;
+	} else {
+		$raw_pdf_id = (int) get_post_meta( $prod->ID, 'lp_prod_pdf', true );
+		if ( $raw_pdf_id > 0 ) {
+			$resolved = wp_get_attachment_url( $raw_pdf_id );
+			$pdf_url  = $resolved ? (string) $resolved : '';
+		}
+	}
+
 	$items[] = array(
 		'title'        => get_the_title( $prod->ID ),
 		'photo_url'    => $photo_url,
@@ -119,6 +136,7 @@ foreach ( $products as $prod ) {
 		'stock_label'  => $stock_label ? $stock_label : 'Disponible',
 		'format'       => $format,
 		'summary'      => $summary,
+		'pdf_url'      => $pdf_url,
 	);
 }
 ?>
@@ -191,9 +209,21 @@ foreach ( $products as $prod ) {
 								data-format="<?php echo esc_attr( $item['format'] ); ?>"
 								data-summary="<?php echo esc_attr( $item['summary'] ); ?>"
 								data-cat-name="<?php echo esc_attr( $item['cat_name'] ); ?>"
+								data-pdf="<?php echo esc_url( $item['pdf_url'] ); ?>"
 							>
 								<?php echo esc_html( $btn_label ); ?>
 							</button>
+							<?php if ( ! empty( $item['pdf_url'] ) ) : ?>
+								<a
+									href="<?php echo esc_url( $item['pdf_url'] ); ?>"
+									class="lp-card__btn-pdf"
+									target="_blank"
+									rel="noopener noreferrer"
+									title="<?php esc_attr_e( 'Descargar Ficha Técnica en PDF', 'lapiedrera' ); ?>"
+								>
+									<?php esc_html_e( 'PDF ↗', 'lapiedrera' ); ?>
+								</a>
+							<?php endif; ?>
 						</div>
 					</div>
 				</article>
@@ -213,6 +243,9 @@ foreach ( $products as $prod ) {
 		<div class="lp-modal__actions">
 			<a href="#contacto" class="lp-btn lp-btn--accent" data-lp-modal-quote>
 				<?php esc_html_e( 'Cotizar este material ↗', 'lapiedrera' ); ?>
+			</a>
+			<a href="#" class="lp-btn lp-btn--outline" data-lp-modal-pdf target="_blank" rel="noopener noreferrer" hidden>
+				<?php esc_html_e( 'Ficha técnica PDF ↗', 'lapiedrera' ); ?>
 			</a>
 			<button type="button" onclick="this.closest('dialog').close()">
 				<?php esc_html_e( 'Cerrar', 'lapiedrera' ); ?>

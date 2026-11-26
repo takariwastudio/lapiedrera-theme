@@ -109,18 +109,35 @@
   margin-top: auto;
 }
 
-.lp-card__actions button {
+.lp-card__actions button,
+.lp-card__actions .lp-card__btn-pdf {
   flex: 1;
   padding: 10px 5px;
   border-radius: 4px;
   font-size: 11px;
   min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .lp-card__actions .lp-card__btn-light {
   background: #f0e8df;
   color: #333333;
   width: 100%;
+}
+
+.lp-card__actions .lp-card__btn-pdf {
+  background: #b94e30;
+  color: #ffffff;
+  flex: 0 0 auto;
+  padding-inline: 10px;
+  font-weight: 600;
+}
+
+.lp-card__actions .lp-card__btn-pdf:hover {
+  opacity: 0.85;
 }
 
 @media (max-width: 359px) {
@@ -176,7 +193,8 @@
     font-size: 22px;
   }
 
-  .lp-card__actions button {
+  .lp-card__actions button,
+  .lp-card__actions .lp-card__btn-pdf {
     min-height: 0;
   }
 }
