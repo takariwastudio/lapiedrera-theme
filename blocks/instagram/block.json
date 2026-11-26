@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-instagram",
+  "title": "Comunidad e Instagram — La Piedrera",
+  "description": "Grilla visual de comunidad y oficio con botón directo al perfil de Instagram (o shortcode de feed).",
+  "style": "lapiedrera-block-instagram",
+  "category": "lapiedrera-blocks",
+  "icon": "instagram",
+  "keywords": ["instagram", "comunidad", "fotos", "redes"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

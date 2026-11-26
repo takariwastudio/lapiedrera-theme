@@ -1,0 +1,88 @@
+/* Bloque Hero Principal — Mobile-First */
+.lp-hero {
+  background: #292522;
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.lp-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.lp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 20, 17, 0.72), rgba(23, 20, 17, 0.18));
+  z-index: 0;
+}
+
+.lp-hero .lp-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-hero .lp-eyebrow {
+  color: #e7d5c6;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.lp-hero h1 {
+  color: #ffffff;
+  font-size: clamp(30px, 8.5vw, 54px);
+  letter-spacing: -1.3px;
+  line-height: 1.06;
+  margin: 18px 0;
+}
+
+.lp-hero p {
+  font-size: 15px;
+  font-weight: 700;
+  max-width: 280px;
+}
+
+.lp-hero__cta {
+  margin-top: 20px;
+}
+
+@media (max-width: 359px) {
+  .lp-hero {
+    min-height: 340px;
+  }
+}
+
+@media (min-width: 761px) {
+  .lp-hero__bg {
+    background-size: auto 100%;
+    background-position: right center;
+  }
+
+  .lp-hero::after {
+    background: linear-gradient(90deg, #272320 0%, #272320dd 28%, transparent 72%);
+  }
+
+  .lp-hero .lp-eyebrow {
+    font-size: 10px;
+  }
+
+  .lp-hero h1 {
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 0.99;
+    letter-spacing: -2px;
+  }
+
+  .lp-hero p {
+    font-size: 18px;
+    max-width: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-visit",
+  "title": "Visítanos y Mapa — La Piedrera",
+  "description": "Sección oscura con datos de sala de ventas, enlace a ruta y mapa interactivo.",
+  "style": "lapiedrera-block-visit",
+  "category": "lapiedrera-blocks",
+  "icon": "location-alt",
+  "keywords": ["ubicacion", "mapa", "visitanos", "direccion", "lampa"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

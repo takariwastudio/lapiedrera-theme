@@ -59,6 +59,7 @@ class Lapiedrera_GitHub_Updater {
 		$this->branch          = LAPIEDRERA_GITHUB_BRANCH;
 
 		add_filter( 'pre_set_site_transient_update_themes', array( $this, 'check_for_update' ) );
+		add_filter( 'upgrader_pre_install', array( $this, 'protect_git_working_tree' ), 10, 2 );
 		add_filter( 'upgrader_source_selection', array( $this, 'normalize_source_dir' ), 10, 4 );
 		add_action( 'upgrader_process_complete', array( $this, 'purge_cache_after_update' ), 10, 2 );
 		add_action( 'admin_init', array( $this, 'maybe_force_check' ) );
@@ -105,6 +106,27 @@ class Lapiedrera_GitHub_Updater {
 		}
 
 		return $transient;
+	}
+
+	/**
+	 * Evita que el actualizador de WordPress sobrescriba o borre un repositorio Git local (.git)
+	 * cuando el tema está vinculado por enlace simbólico / Junction en entorno de desarrollo.
+	 *
+	 * @param bool|WP_Error $response   Estado previo de instalación.
+	 * @param array         $hook_extra Contexto de la actualización.
+	 * @return bool|WP_Error
+	 */
+	public function protect_git_working_tree( $response, array $hook_extra ) {
+		if ( ! empty( $hook_extra['theme'] ) && $hook_extra['theme'] === $this->theme_slug ) {
+			if ( is_dir( trailingslashit( get_theme_root( $this->theme_slug ) ) . $this->theme_slug . '/.git' ) ) {
+				return new WP_Error(
+					'lapiedrera_git_repo_detected',
+					__( 'Entorno de desarrollo detectado (.git activo). Para no sobrescribir tu repositorio local, actualiza con git pull; en producción (instalado vía ZIP) la actualización automática funciona normalmente.', 'lapiedrera' )
+				);
+			}
+		}
+
+		return $response;
 	}
 
 	/**

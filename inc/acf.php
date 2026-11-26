@@ -2,8 +2,7 @@
 /**
  * Configuración de Advanced Custom Fields PRO (ACF Pro):
  * - Sincronización automática vía acf-json/
- * - Páginas de Opciones del Tema (Header, Footer, Contacto/Redes)
- * - Campos globales base autogestionables
+ * - Apartado exclusivo "Header y Footer" autogestionable (Cabecera, Pie de Página y Contacto)
  *
  * @package Lapiedrera
  */
@@ -36,7 +35,7 @@ function lapiedrera_acf_json_load_point( array $paths ): array {
 add_filter( 'acf/settings/load_json', 'lapiedrera_acf_json_load_point' );
 
 /**
- * Registra páginas de opciones globales del tema en ACF Pro.
+ * Registra el apartado "Header y Footer" en el menú lateral de WordPress.
  */
 function lapiedrera_register_acf_options_pages(): void {
 	if ( ! function_exists( 'acf_add_options_page' ) ) {
@@ -45,74 +44,138 @@ function lapiedrera_register_acf_options_pages(): void {
 
 	acf_add_options_page(
 		array(
-			'page_title' => __( 'Ajustes de La Piedrera', 'lapiedrera' ),
-			'menu_title' => __( 'La Piedrera', 'lapiedrera' ),
+			'page_title' => __( 'Header, Footer y Datos Globales — La Piedrera', 'lapiedrera' ),
+			'menu_title' => __( 'Header y Footer', 'lapiedrera' ),
 			'menu_slug'  => 'lapiedrera-settings',
 			'capability' => 'edit_theme_options',
-			'icon_url'   => 'dashicons-admin-customizer',
-			'position'   => 59,
+			'icon_url'   => 'dashicons-layout',
+			'position'   => 26,
 			'redirect'   => true,
 		)
 	);
 
 	acf_add_options_sub_page(
 		array(
-			'page_title'  => __( 'Ajustes de Cabecera (Header)', 'lapiedrera' ),
-			'menu_title'  => __( 'Cabecera', 'lapiedrera' ),
+			'page_title'  => __( 'Cabecera y Barra Superior (Header)', 'lapiedrera' ),
+			'menu_title'  => __( 'Cabecera (Header)', 'lapiedrera' ),
 			'parent_slug' => 'lapiedrera-settings',
 			'menu_slug'   => 'lapiedrera-header-settings',
+			'update_button' => __( 'Guardar Cabecera', 'lapiedrera' ),
 		)
 	);
 
 	acf_add_options_sub_page(
 		array(
-			'page_title'  => __( 'Ajustes de Pie de Página (Footer)', 'lapiedrera' ),
-			'menu_title'  => __( 'Pie de Página', 'lapiedrera' ),
+			'page_title'  => __( 'Pie de Página y Redes (Footer)', 'lapiedrera' ),
+			'menu_title'  => __( 'Pie de Página (Footer)', 'lapiedrera' ),
 			'parent_slug' => 'lapiedrera-settings',
 			'menu_slug'   => 'lapiedrera-footer-settings',
-		)
-	);
-
-	acf_add_options_sub_page(
-		array(
-			'page_title'  => __( 'Contacto y Redes Sociales', 'lapiedrera' ),
-			'menu_title'  => __( 'Contacto y Redes', 'lapiedrera' ),
-			'parent_slug' => 'lapiedrera-settings',
-			'menu_slug'   => 'lapiedrera-contact-settings',
+			'update_button' => __( 'Guardar Footer', 'lapiedrera' ),
 		)
 	);
 }
 add_action( 'acf/init', 'lapiedrera_register_acf_options_pages' );
 
 /**
- * Registra campos globales iniciales para que Header, Footer y Contacto sean autogestionables desde el primer día.
+ * Registra todos los campos ACF para autogestionar Header y Footer fieles a la maqueta.
  */
 function lapiedrera_register_global_acf_fields(): void {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
 	}
 
-	// Cabecera.
+	// 1. Cabecera (Header) + Datos de Contacto Superiores
 	acf_add_local_field_group(
 		array(
 			'key'      => 'group_lapiedrera_header',
-			'title'    => __( 'Configuración de Cabecera', 'lapiedrera' ),
+			'title'    => __( 'Cabecera (Topbar, Logo, Contacto y Navegación)', 'lapiedrera' ),
 			'fields'   => array(
 				array(
+					'key'           => 'field_lp_topbar_enable',
+					'label'         => __( 'Mostrar cintillo superior (Topbar)', 'lapiedrera' ),
+					'name'          => 'lp_topbar_enable',
+					'type'          => 'true_false',
+					'default_value' => 1,
+					'ui'            => 1,
+					'wrapper'       => array( 'width' => '30' ),
+				),
+				array(
+					'key'           => 'field_lp_topbar_text',
+					'label'         => __( 'Texto del cintillo superior', 'lapiedrera' ),
+					'name'          => 'lp_topbar_text',
+					'type'          => 'text',
+					'default_value' => 'MATERIALES PARA PROYECTOS REALES · ATENCIÓN DIRECTA',
+					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
+					'key'           => 'field_lp_topbar_bg',
+					'label'         => __( 'Color del cintillo', 'lapiedrera' ),
+					'name'          => 'lp_topbar_bg',
+					'type'          => 'color_picker',
+					'default_value' => '#c55839',
+					'wrapper'       => array( 'width' => '20' ),
+				),
+				array(
+					'key'           => 'field_lp_header_logo',
+					'label'         => __( 'Logo Cabecera (Fondo claro)', 'lapiedrera' ),
+					'name'          => 'lp_header_logo',
+					'type'          => 'image',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+					'instructions'  => __( 'Si se deja vacío, utiliza el logo oficial oscuro incluido en el tema.', 'lapiedrera' ),
+					'wrapper'       => array( 'width' => '40' ),
+				),
+				array(
+					'key'           => 'field_lp_contact_address',
+					'label'         => __( 'Dirección visible en cabecera', 'lapiedrera' ),
+					'name'          => 'lp_contact_address',
+					'type'          => 'text',
+					'default_value' => 'Arturo Prat 1550, Lampa – Santiago – Chile',
+					'wrapper'       => array( 'width' => '60' ),
+				),
+				array(
+					'key'           => 'field_lp_contact_email',
+					'label'         => __( 'Correo electrónico', 'lapiedrera' ),
+					'name'          => 'lp_contact_email',
+					'type'          => 'email',
+					'default_value' => 'contacto@lapiedrera.cl',
+					'wrapper'       => array( 'width' => '40' ),
+				),
+				array(
+					'key'          => 'field_lp_contact_phones',
+					'label'        => __( 'Teléfonos de atención', 'lapiedrera' ),
+					'name'         => 'lp_contact_phones',
+					'type'         => 'repeater',
+					'button_label' => __( 'Añadir teléfono', 'lapiedrera' ),
+					'layout'       => 'table',
+					'wrapper'      => array( 'width' => '60' ),
+					'sub_fields'   => array(
+						array(
+							'key'         => 'field_lp_phone_item',
+							'label'       => __( 'Número', 'lapiedrera' ),
+							'name'        => 'number',
+							'type'        => 'text',
+							'placeholder' => '+56 9 8862 8746',
+						),
+					),
+				),
+				array(
 					'key'           => 'field_lp_header_cta',
-					'label'         => __( 'Botón de Acción (CTA)', 'lapiedrera' ),
+					'label'         => __( 'Botón destacado del menú (CTA)', 'lapiedrera' ),
 					'name'          => 'lp_header_cta',
 					'type'          => 'link',
 					'return_format' => 'array',
-					'instructions'  => __( 'Opcional. Muestra un botón destacado a la derecha del menú principal.', 'lapiedrera' ),
+					'instructions'  => __( 'Ej: "Cotizar ahora" apuntando a #contacto.', 'lapiedrera' ),
+					'wrapper'       => array( 'width' => '60' ),
 				),
 				array(
 					'key'           => 'field_lp_header_sticky',
-					'label'         => __( 'Cabecera fija al hacer scroll', 'lapiedrera' ),
+					'label'         => __( 'Mantener barra de menú fija al hacer scroll', 'lapiedrera' ),
 					'name'          => 'lp_header_sticky',
 					'type'          => 'true_false',
 					'default_value' => 1,
 					'ui'            => 1,
+					'wrapper'       => array( 'width' => '40' ),
 				),
 			),
 			'location' => array(
@@ -127,25 +190,76 @@ function lapiedrera_register_global_acf_fields(): void {
 		)
 	);
 
-	// Pie de página.
+	// 2. Pie de página (Footer) y Redes Sociales
 	acf_add_local_field_group(
 		array(
 			'key'      => 'group_lapiedrera_footer',
-			'title'    => __( 'Configuración de Pie de Página', 'lapiedrera' ),
+			'title'    => __( 'Pie de Página (Logo claro, Redes y Textos legales)', 'lapiedrera' ),
 			'fields'   => array(
 				array(
-					'key'   => 'field_lp_footer_description',
-					'label' => __( 'Descripción breve bajo el logo', 'lapiedrera' ),
-					'name'  => 'lp_footer_description',
-					'type'  => 'textarea',
-					'rows'  => 3,
+					'key'           => 'field_lp_footer_logo',
+					'label'         => __( 'Logo Pie de Página (Versión blanca sobre fondo oscuro)', 'lapiedrera' ),
+					'name'          => 'lp_footer_logo',
+					'type'          => 'image',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+					'instructions'  => __( 'Si se deja vacío, utiliza el logo oficial blanco incluido en el tema.', 'lapiedrera' ),
+					'wrapper'       => array( 'width' => '40' ),
 				),
 				array(
-					'key'         => 'field_lp_footer_copyright',
-					'label'       => __( 'Texto de Copyright', 'lapiedrera' ),
-					'name'        => 'lp_footer_copyright',
-					'type'        => 'text',
-					'placeholder' => 'Todos los derechos reservados.',
+					'key'           => 'field_lp_instagram_url',
+					'label'         => __( 'Enlace rápido a Instagram (por defecto)', 'lapiedrera' ),
+					'name'          => 'lp_instagram_url',
+					'type'          => 'text',
+					'default_value' => '#instagram',
+					'wrapper'       => array( 'width' => '60' ),
+				),
+				array(
+					'key'           => 'field_lp_footer_tagline',
+					'label'         => __( 'Frase superior derecha', 'lapiedrera' ),
+					'name'          => 'lp_footer_tagline',
+					'type'          => 'text',
+					'default_value' => 'La piedra que necesitas, sin complicaciones.',
+					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
+					'key'           => 'field_lp_footer_copyright',
+					'label'         => __( 'Línea inferior (Copyright / Créditos)', 'lapiedrera' ),
+					'name'          => 'lp_footer_copyright',
+					'type'          => 'text',
+					'default_value' => '2026 · La Piedrera · Todos los derechos reservados',
+					'wrapper'       => array( 'width' => '50' ),
+				),
+				array(
+					'key'          => 'field_lp_social_links',
+					'label'        => __( 'Iconos de Redes Sociales personalizados (opcional)', 'lapiedrera' ),
+					'name'         => 'lp_social_links',
+					'type'         => 'repeater',
+					'button_label' => __( 'Añadir icono social', 'lapiedrera' ),
+					'instructions' => __( 'Si agregas filas aquí, reemplazarán el icono de Instagram por defecto.', 'lapiedrera' ),
+					'layout'       => 'table',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'field_lp_social_label',
+							'label' => __( 'Nombre de la red', 'lapiedrera' ),
+							'name'  => 'label',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'field_lp_social_url',
+							'label' => __( 'Enlace (URL)', 'lapiedrera' ),
+							'name'  => 'url',
+							'type'  => 'text',
+						),
+						array(
+							'key'           => 'field_lp_social_icon',
+							'label'         => __( 'Icono PNG/SVG (30x30)', 'lapiedrera' ),
+							'name'          => 'icon',
+							'type'          => 'image',
+							'return_format' => 'array',
+							'preview_size'  => 'thumbnail',
+						),
+					),
 				),
 			),
 			'location' => array(
@@ -154,80 +268,6 @@ function lapiedrera_register_global_acf_fields(): void {
 						'param'    => 'options_page',
 						'operator' => '==',
 						'value'    => 'lapiedrera-footer-settings',
-					),
-				),
-			),
-		)
-	);
-
-	// Contacto y Redes Sociales.
-	acf_add_local_field_group(
-		array(
-			'key'      => 'group_lapiedrera_contact',
-			'title'    => __( 'Datos Globales de Contacto y Redes', 'lapiedrera' ),
-			'fields'   => array(
-				array(
-					'key'   => 'field_lp_contact_phone',
-					'label' => __( 'Teléfono', 'lapiedrera' ),
-					'name'  => 'lp_contact_phone',
-					'type'  => 'text',
-				),
-				array(
-					'key'   => 'field_lp_contact_whatsapp',
-					'label' => __( 'Enlace o número de WhatsApp', 'lapiedrera' ),
-					'name'  => 'lp_contact_whatsapp',
-					'type'  => 'text',
-				),
-				array(
-					'key'   => 'field_lp_contact_email',
-					'label' => __( 'Correo electrónico visible', 'lapiedrera' ),
-					'name'  => 'lp_contact_email',
-					'type'  => 'email',
-				),
-				array(
-					'key'   => 'field_lp_contact_address',
-					'label' => __( 'Dirección física', 'lapiedrera' ),
-					'name'  => 'lp_contact_address',
-					'type'  => 'textarea',
-					'rows'  => 2,
-				),
-				array(
-					'key'          => 'field_lp_social_links',
-					'label'        => __( 'Redes Sociales', 'lapiedrera' ),
-					'name'         => 'lp_social_links',
-					'type'         => 'repeater',
-					'button_label' => __( 'Añadir red social', 'lapiedrera' ),
-					'layout'       => 'table',
-					'sub_fields'   => array(
-						array(
-							'key'     => 'field_lp_social_network',
-							'label'   => __( 'Red', 'lapiedrera' ),
-							'name'    => 'network',
-							'type'    => 'select',
-							'choices' => array(
-								'instagram' => 'Instagram',
-								'facebook'  => 'Facebook',
-								'linkedin'  => 'LinkedIn',
-								'youtube'   => 'YouTube',
-								'tiktok'    => 'TikTok',
-								'x'         => 'X / Twitter',
-							),
-						),
-						array(
-							'key'   => 'field_lp_social_url',
-							'label' => __( 'URL', 'lapiedrera' ),
-							'name'  => 'url',
-							'type'  => 'url',
-						),
-					),
-				),
-			),
-			'location' => array(
-				array(
-					array(
-						'param'    => 'options_page',
-						'operator' => '==',
-						'value'    => 'lapiedrera-contact-settings',
 					),
 				),
 			),

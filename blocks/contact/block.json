@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-contact",
+  "title": "Contacto y Cotizaciones (CF7) — La Piedrera",
+  "description": "Sección dividida con textos persuasivos y formulario integrado de Contact Form 7 + Flamingo.",
+  "style": "lapiedrera-block-contact",
+  "category": "lapiedrera-blocks",
+  "icon": "email-alt",
+  "keywords": ["contacto", "cotizacion", "formulario", "cf7"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

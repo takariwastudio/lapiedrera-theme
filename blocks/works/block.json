@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-works",
+  "title": "Trabajos y Aplicaciones — La Piedrera",
+  "description": "Galería asimétrica mobile-first de materiales puestos en obra.",
+  "style": "lapiedrera-block-works",
+  "category": "lapiedrera-blocks",
+  "icon": "format-gallery",
+  "keywords": ["trabajos", "obras", "galeria", "aplicaciones"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

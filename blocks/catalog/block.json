@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-catalog",
+  "title": "Catálogo Rápido — La Piedrera",
+  "description": "Grilla filtrable de materiales/productos con estado de stock y modal de ficha rápida.",
+  "style": "lapiedrera-block-catalog",
+  "category": "lapiedrera-blocks",
+  "icon": "grid-view",
+  "keywords": ["catalogo", "productos", "marmol", "cuarzo", "piedras"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

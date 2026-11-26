@@ -1,0 +1,19 @@
+/* Bloque Contacto y Cotizaciones — Mobile-First */
+.lp-contact-section__form .wpcf7-form {
+  display: grid;
+  gap: 8px;
+}
+
+.lp-contact-section__form .wpcf7 input[type="submit"],
+.lp-contact-section__form .wpcf7 button[type="submit"] {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 761px) {
+  .lp-contact-section__form .wpcf7 input[type="submit"],
+  .lp-contact-section__form .wpcf7 button[type="submit"] {
+    width: auto;
+    justify-self: stretch;
+  }
+}

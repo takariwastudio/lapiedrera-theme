@@ -23,9 +23,11 @@ $lapiedrera_includes = array(
 	'/inc/enqueue.php',
 	'/inc/class-github-updater.php',
 	'/inc/class-required-plugins.php',
+	'/inc/cpt-products.php',
 	'/inc/acf.php',
 	'/inc/blocks.php',
 	'/inc/integrations.php',
+	'/inc/demo-importer.php',
 );
 
 foreach ( $lapiedrera_includes as $file ) {

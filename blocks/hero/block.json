@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-hero",
+  "title": "Hero Principal — La Piedrera",
+  "description": "Portada principal de ancho completo con imagen de fondo, antetítulo, titular y bajada.",
+  "style": "lapiedrera-block-hero",
+  "category": "lapiedrera-blocks",
+  "icon": "cover-image",
+  "keywords": ["hero", "portada", "banner", "cotiza"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}

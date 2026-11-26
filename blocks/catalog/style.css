@@ -1,0 +1,189 @@
+/* Bloque Catálogo Rápido — Mobile-First */
+.lp-filters {
+  display: flex;
+  gap: 7px;
+  margin: 24px 0 18px;
+  flex-wrap: wrap;
+}
+
+.lp-filters button {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #dddddd;
+  padding: 8px 12px;
+  font-size: 12px;
+  min-height: 44px;
+}
+
+.lp-filters button.active {
+  background: #151515;
+  color: #ffffff;
+  border-color: #151515;
+}
+
+.lp-catalog {
+  width: calc(100% - 36px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid #eeeeee;
+  padding-top: 18px;
+}
+
+.lp-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 5px;
+  min-width: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-card[hidden] {
+  display: none !important;
+}
+
+.lp-card__photo {
+  height: auto;
+  aspect-ratio: 1.25;
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+  padding: 7px;
+}
+
+.lp-card__photo span {
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 10px;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.lp-card__details {
+  padding: 10px 5px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.lp-card__details small {
+  font-size: 10px;
+  color: #777777;
+}
+
+.lp-card__details h3 {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+  min-height: 45px;
+}
+
+.lp-card__price strong {
+  color: #b94e30;
+  font-size: 20px;
+}
+
+.lp-stock {
+  font-size: 11px;
+  color: #42864e;
+  margin: 8px 0;
+}
+
+.lp-stock--check {
+  color: #b45309;
+}
+
+.lp-stock--out {
+  color: #777777;
+}
+
+.lp-card__actions {
+  display: flex;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.lp-card__actions button {
+  flex: 1;
+  padding: 10px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  min-height: 44px;
+}
+
+.lp-card__actions .lp-card__btn-light {
+  background: #f0e8df;
+  color: #333333;
+  width: 100%;
+}
+
+@media (max-width: 359px) {
+  .lp-catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-card__details h3 {
+    min-height: 0;
+  }
+
+  .lp-card__photo {
+    aspect-ratio: 1.65;
+  }
+}
+
+@media (min-width: 761px) {
+  .lp-filters {
+    gap: 5px;
+  }
+
+  .lp-filters button {
+    min-height: 0;
+    padding: 8px 13px;
+  }
+
+  .lp-catalog {
+    width: 88%;
+    gap: 12px;
+  }
+
+  .lp-card__photo {
+    aspect-ratio: auto;
+    height: 170px;
+    padding: 12px;
+  }
+
+  .lp-card__photo span {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .lp-card__details {
+    padding: 10px 8px;
+  }
+
+  .lp-card__details h3 {
+    font-size: 14px;
+    min-height: 0;
+  }
+
+  .lp-card__price strong {
+    font-size: 22px;
+  }
+
+  .lp-card__actions button {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1001px) {
+  .lp-catalog {
+    width: min(86%, 1200px);
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

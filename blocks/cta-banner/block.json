@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "acf/lp-cta-banner",
+  "title": "Franja CTA — La Piedrera",
+  "description": "Banda horizontal destacada con llamada a la acción para cotizar obra.",
+  "style": "lapiedrera-block-cta-banner",
+  "category": "lapiedrera-blocks",
+  "icon": "megaphone",
+  "keywords": ["cta", "cotizacion", "obra", "franja"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["full"],
+    "anchor": true
+  },
+  "align": "full"
+}
