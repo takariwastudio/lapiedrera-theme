@@ -73,13 +73,8 @@
 }
 
 @media (min-width: 761px) {
-  .lp-hero__bg {
-    background-size: auto 100%;
-    background-position: right center;
-  }
-
   .lp-hero::after {
-    background: linear-gradient(90deg, #272320 0%, #272320dd 28%, transparent 72%);
+    background: linear-gradient(90deg, rgba(23, 20, 17, 0.68) 0%, rgba(23, 20, 17, 0.35) 45%, rgba(23, 20, 17, 0.12) 100%);
   }
 
   .lp-hero .lp-eyebrow {
